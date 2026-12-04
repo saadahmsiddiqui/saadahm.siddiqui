@@ -33,9 +33,15 @@ export default function SignalField({ className = "" }: { className?: string }) 
     if (!canvas || !ctx) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const dotColor = cssVar("--slate-9", "#696e77");
-    const trailColor = cssVar("--slate-12", "#edeef0");
-    const headColor = cssVar("--amber-9", "#ffc53d");
+    let dotColor = "";
+    let trailColor = "";
+    let headColor = "";
+    function readColors() {
+      dotColor = cssVar("--slate-9", "#696e77");
+      trailColor = cssVar("--slate-12", "#edeef0");
+      headColor = cssVar("--amber-9", "#ffc53d");
+    }
+    readColors();
 
     let width = 0;
     let height = 0;
@@ -181,10 +187,18 @@ export default function SignalField({ className = "" }: { className?: string }) 
     );
     visibility.observe(canvas);
 
+    // Pick up the new colours when the theme changes.
+    const themeObserver = new MutationObserver(() => {
+      readColors();
+      draw();
+    });
+    themeObserver.observe(document.documentElement, { attributeFilter: ["class"] });
+
     return () => {
       stop();
       resizeObserver.disconnect();
       visibility.disconnect();
+      themeObserver.disconnect();
     };
   }, []);
 

@@ -16,6 +16,18 @@
     <link rel="icon" type="image/svg+xml" href="/eth-logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#111113" />
+    <!-- Set the theme before the first paint: the visitor's choice, else the system's. -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
+        var dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+        if (!dark) document.querySelector('meta[name="theme-color"]').content = "#fcfcfd";
+      })();
+    </script>
     <meta
       name="description"
       content="Saad Ahmed Siddiqui, a software engineer in Berlin."

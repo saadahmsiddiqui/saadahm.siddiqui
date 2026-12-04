@@ -37,12 +37,12 @@ export default function Photography() {
             <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3">
               {visible.map((photo) => (
                 <li key={photo.file}>
-                  <figure className="group h-full rounded-sm border border-deep bg-[var(--slate-2)] p-2 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.6)] transition-colors duration-300 hover:border-[var(--amber-7)]">
+                  <figure className="group h-full rounded-sm border border-deep bg-[var(--slate-2)] p-2 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.15)] dark:shadow-[0_8px_24px_-12px_rgb(0_0_0/0.6)] transition-colors duration-300 hover:border-[var(--amber-7)]">
                     <img
                       src={photo.src}
                       alt={photo.alt ?? photo.place ?? "Photograph"}
                       loading="lazy"
-                      className="aspect-[3/4] w-full rounded-[1px] object-cover outline outline-1 -outline-offset-1 outline-white/5"
+                      className="aspect-[3/4] w-full rounded-[1px] object-cover outline outline-1 -outline-offset-1 outline-black/5 dark:outline-white/5"
                     />
                     {(photo.title ||
                       photo.story ||

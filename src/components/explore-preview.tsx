@@ -46,7 +46,7 @@ function Fan({ images }: { images: string[] }) {
           alt=""
           loading="lazy"
           style={{ "--i": i - (images.length - 1) / 2 } as CSSProperties}
-          className="absolute inset-0 m-auto aspect-[2/3] w-[34%] max-w-28 translate-x-[calc(var(--i)*42%*var(--open))] translate-y-[calc(var(--i)*var(--i)*3%*var(--open))] rotate-[calc(var(--i)*6deg*var(--open))] rounded-md border border-deep object-cover stage:w-[38%] stage:max-w-none shadow-[0_8px_24px_-8px_rgb(0_0_0/0.7)] transition-[translate,rotate] duration-500 ease-out motion-reduce:transition-none"
+          className="absolute inset-0 m-auto aspect-[2/3] w-[34%] max-w-28 translate-x-[calc(var(--i)*42%*var(--open))] translate-y-[calc(var(--i)*var(--i)*3%*var(--open))] rotate-[calc(var(--i)*6deg*var(--open))] rounded-md border border-deep object-cover stage:w-[38%] stage:max-w-none shadow-[0_8px_24px_-8px_rgb(0_0_0/0.25)] dark:shadow-[0_8px_24px_-8px_rgb(0_0_0/0.7)] transition-[translate,rotate] duration-500 ease-out motion-reduce:transition-none"
         />
       ))}
     </div>

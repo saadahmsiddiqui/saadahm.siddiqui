@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router";
 import { site } from "../content/site";
 import { nav } from "../content/nav";
+import ThemeToggle from "./theme-toggle";
 
 export default function Header() {
   return (
@@ -15,8 +16,9 @@ export default function Header() {
         <span className="hidden sm:inline">{site.name}</span>
       </Link>
 
-      <nav aria-label="Main">
-        <ul className="flex gap-6">
+      <div className="flex items-center gap-4">
+        <nav aria-label="Main">
+          <ul className="flex gap-6">
           {nav.map((item) => (
             <li key={item.to}>
               <NavLink
@@ -32,8 +34,10 @@ export default function Header() {
               </NavLink>
             </li>
           ))}
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+        <ThemeToggle />
+      </div>
     </header>
   );
 }

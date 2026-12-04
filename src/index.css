@@ -1,3 +1,7 @@
+@import "@radix-ui/colors/slate.css";
+@import "@radix-ui/colors/amber.css";
+@import "@radix-ui/colors/grass.css";
+@import "@radix-ui/colors/violet.css";
 @import "@radix-ui/colors/slate-dark.css";
 @import "@radix-ui/colors/amber-dark.css";
 @import "@radix-ui/colors/grass-dark.css";
@@ -17,7 +21,9 @@
 }
 
 /*
- * Radix Colors dark scales (applied via class="dark" on <html>).
+ * Radix Colors: the light scales by default, the dark scales when <html> has
+ * class="dark" (set in index.html and by the theme toggle). The dark imports
+ * come last so they win.
  * Step guide: 1 app background, 6 subtle borders, 9 solid, 11 low-contrast
  * text, 12 high-contrast text. To try another grey, swap "slate" for
  * gray, mauve, sage, olive or sand in the imports and here.
@@ -35,14 +41,21 @@
   --font-sans: "Country Flags", "Lato", system-ui, sans-serif;
 }
 
+/* `dark:` follows the site's theme, not only the system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Wide screens with a real pointer: Explore becomes a hover-to-select panel. */
 @custom-variant stage (@media (hover: hover) and (min-width: 64rem));
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     background: var(--color-ink);
     color: var(--color-fog);
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
@@ -50,8 +63,13 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Amber 9 is a bright yellow in both themes, so the text on it stays dark. */
   ::selection {
     background: var(--amber-9);
+    color: var(--slate-12);
+  }
+
+  .dark ::selection {
     color: var(--slate-1);
   }
 
