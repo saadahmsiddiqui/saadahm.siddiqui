@@ -13,7 +13,6 @@ export default function Header() {
         >
           S
         </span>
-        <span className="hidden sm:inline">{site.name}</span>
       </Link>
 
       <div className="flex items-center gap-4">
