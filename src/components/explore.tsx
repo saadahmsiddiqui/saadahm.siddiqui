@@ -1,87 +1,100 @@
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
+import { LuArrowRight } from "react-icons/lu";
 import { explore } from "../content/explore";
+import Container from "./container";
 import ExplorePreview from "./explore-preview";
 
-/** Arrow keys, Home and End move between the links; focusing one selects it. */
-function moveFocus(event: KeyboardEvent<HTMLUListElement>) {
-  const links = [...event.currentTarget.querySelectorAll<HTMLAnchorElement>("a")];
-  const current = links.indexOf(document.activeElement as HTMLAnchorElement);
-  if (current === -1) return;
+type Item = (typeof explore)[number];
 
-  const last = links.length - 1;
-  const next = {
-    ArrowDown: current === last ? 0 : current + 1,
-    ArrowUp: current === 0 ? last : current - 1,
-    Home: 0,
-    End: last,
-  }[event.key];
-  if (next === undefined) return;
+const pad = (n: number) => String(n).padStart(2, "0");
 
-  event.preventDefault();
-  links[next].focus();
-}
+/** One page to visit, filling the screen. Its preview opens once it scrolls into view. */
+function ExploreItem({ item, index }: { item: Item; index: number }) {
+  const ref = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+  const { icon: Icon } = item;
 
-/**
- * Pages to visit, each with a preview. With a pointer on a wide screen the
- * previews share one panel and the hovered or focused page fills it;
- * otherwise each preview sits under its own link.
- */
-export default function Explore() {
-  const [active, setActive] = useState<string>(explore[0].to);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0.5,
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section className="mt-8" aria-labelledby="explore-heading">
-      <h2 id="explore-heading" className="mb-8 text-sm text-dust">
+    <section
+      ref={ref}
+      aria-labelledby={`explore-${index}`}
+      className="flex min-h-svh snap-start items-center border-t border-deep py-16"
+    >
+      <Container className="w-full">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <div
+            className={`transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none ${
+              inView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+            }`}
+          >
+            <p className="flex items-center gap-3 text-sm text-dust tabular-nums">
+              <Icon aria-hidden="true" className="size-5" />
+              {pad(index + 1)} / {pad(explore.length)}
+            </p>
+            <h3
+              id={`explore-${index}`}
+              className="mt-6 text-[2.25rem] leading-[1.1] font-light text-paper sm:text-[3rem]"
+            >
+              {item.title}
+            </h3>
+            <p className="mt-4 max-w-[28rem] text-lg leading-relaxed text-dust">{item.body}</p>
+            <Link
+              to={item.to}
+              className="group mt-8 inline-flex items-center gap-2 text-paper transition-colors hover:text-lamp"
+            >
+              Open {item.title.toLowerCase()}
+              <LuArrowRight
+                aria-hidden="true"
+                className="size-4 transition-transform group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
+
+          <Link
+            to={item.to}
+            tabIndex={-1}
+            aria-hidden="true"
+            style={{ "--open": inView ? 1 : 0 } as CSSProperties}
+            className={`flex h-[40svh] items-center rounded-md border border-deep bg-[var(--slate-2)] p-6 transition-opacity duration-700 motion-reduce:transition-none sm:p-10 lg:h-[60svh] ${
+              inView ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <ExplorePreview to={item.to} />
+          </Link>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/** Pages to visit, one screen each; scrolling snaps from one to the next. */
+export default function Explore() {
+  // Snap the page to each screen only while the home page is shown.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add("snap-y", "snap-mandatory");
+    return () => root.classList.remove("snap-y", "snap-mandatory");
+  }, []);
+
+  return (
+    <section aria-labelledby="explore-heading">
+      <h2 id="explore-heading" className="sr-only">
         Explore
       </h2>
-      <ul
-        onKeyDown={moveFocus}
-        className="overflow-hidden rounded-md border border-deep stage:relative stage:flex stage:min-h-[32rem] stage:flex-col stage:bg-[var(--slate-2)]"
-      >
-        {explore.map(({ icon: Icon, ...item }) => {
-          const selected = item.to === active;
-          return (
-            <li
-              key={item.to}
-              // The selected row drops its own background and divider to join the panel.
-              className={`border-deep not-last:border-b stage:flex stage:w-[42%] stage:flex-1 stage:border-r ${
-                selected ? "stage:border-r-transparent" : "stage:bg-ink"
-              }`}
-            >
-              {/* Not positioned, so the preview can fill the panel and stay clickable. */}
-              <Link
-                to={item.to}
-                data-active={selected}
-                onMouseEnter={() => setActive(item.to)}
-                onFocus={() => setActive(item.to)}
-                className="group block w-full focus-visible:-outline-offset-2 stage:flex stage:items-center"
-              >
-                <span className="flex gap-4 p-6 stage:py-4">
-                  <Icon
-                    aria-hidden="true"
-                    className="mt-1 size-5 shrink-0 text-dust transition-colors stage:group-data-[active=true]:text-lamp"
-                  />
-                  <span>
-                    <span className="block text-xl text-paper transition-colors stage:group-data-[active=true]:text-lamp">
-                      {item.title}
-                    </span>
-                    <span className="mt-1 block text-[0.9375rem] leading-relaxed text-dust">
-                      {item.body}
-                    </span>
-                  </span>
-                </span>
-                <div
-                  aria-hidden="true"
-                  className="flex items-center px-6 pb-6 [--open:1] stage:pointer-events-none stage:absolute stage:inset-y-0 stage:right-0 stage:w-[58%] stage:p-10 stage:opacity-0 stage:transition-opacity stage:duration-300 stage:[--open:0] stage:group-data-[active=true]:pointer-events-auto stage:group-data-[active=true]:opacity-100 stage:group-data-[active=true]:[--open:1] motion-reduce:transition-none"
-                >
-                  <ExplorePreview to={item.to} />
-                </div>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      {explore.map((item, index) => (
+        <ExploreItem key={item.to} item={item} index={index} />
+      ))}
     </section>
   );
 }

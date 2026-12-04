@@ -35,10 +35,10 @@ const tripRows = [...trips].reverse().map((trip) => ({
   when: formatTripDates(trip),
 }));
 
-/** A hand of cards. --open (set by Explore) runs from 0, stacked, to 1, fanned out. */
+/** A hand of cards. --open (set by Explore once in view) runs from 0, stacked, to 1, fanned out. */
 function Fan({ images }: { images: string[] }) {
   return (
-    <div className="relative h-48 w-full stage:h-full">
+    <div className="relative h-full w-full">
       {images.map((src, i) => (
         <img
           key={src}
@@ -46,7 +46,7 @@ function Fan({ images }: { images: string[] }) {
           alt=""
           loading="lazy"
           style={{ "--i": i - (images.length - 1) / 2 } as CSSProperties}
-          className="absolute inset-0 m-auto aspect-[2/3] w-[34%] max-w-28 translate-x-[calc(var(--i)*42%*var(--open))] translate-y-[calc(var(--i)*var(--i)*3%*var(--open))] rotate-[calc(var(--i)*6deg*var(--open))] rounded-md border border-deep object-cover stage:w-[38%] stage:max-w-none shadow-[0_8px_24px_-8px_rgb(0_0_0/0.25)] dark:shadow-[0_8px_24px_-8px_rgb(0_0_0/0.7)] transition-[translate,rotate] duration-500 ease-out motion-reduce:transition-none"
+          className="absolute inset-0 m-auto aspect-[2/3] w-[34%] max-w-44 translate-x-[calc(var(--i)*42%*var(--open))] translate-y-[calc(var(--i)*var(--i)*3%*var(--open))] rotate-[calc(var(--i)*6deg*var(--open))] rounded-md border border-deep object-cover shadow-[0_8px_24px_-8px_rgb(0_0_0/0.25)] dark:shadow-[0_8px_24px_-8px_rgb(0_0_0/0.7)] transition-[translate,rotate] duration-500 ease-out motion-reduce:transition-none"
         />
       ))}
     </div>
@@ -55,7 +55,7 @@ function Fan({ images }: { images: string[] }) {
 
 function Rows({ rows }: { rows: { title: string; detail?: string; when: string }[] }) {
   return (
-    <ul className="grid w-full gap-4 pl-9 stage:pl-0">
+    <ul className="grid w-full gap-4">
       {rows.slice(0, CARDS).map((row) => (
         <li key={`${row.title} ${row.when}`} className="flex items-baseline justify-between gap-6">
           <span className="min-w-0">

@@ -1,14 +1,15 @@
-import { LuBriefcase, LuCamera, LuClapperboard, LuCode, LuGamepad2, LuPlane } from "react-icons/lu";
+import {
+  LuBriefcase,
+  LuCamera,
+  LuClapperboard,
+  LuCode,
+  LuGamepad2,
+  LuPlane,
+} from "react-icons/lu";
 
 // The Explore section on the home page. Each page's preview is in
 // components/explore-preview.tsx, keyed by `to`.
 export const explore = [
-  {
-    title: "Projects",
-    body: "Things I’ve built, and what I learned building them.",
-    to: "/projects",
-    icon: LuCode,
-  },
   {
     title: "Work experience",
     body: "Eight roles across Karachi, Berlin and remote teams.",
@@ -21,6 +22,13 @@ export const explore = [
     to: "/photography",
     icon: LuCamera,
   },
+  {
+    title: "Projects",
+    body: "Things I’ve built, and what I learned building them.",
+    to: "/projects",
+    icon: LuCode,
+  },
+
   // {
   //   title: "Hobbies",
   //   body: "Badminton, padel, philosophy, and the occasional cat.",

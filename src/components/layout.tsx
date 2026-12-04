@@ -12,7 +12,8 @@ export default function Layout() {
       <main>
         <Outlet />
       </main>
-      <Container className="pb-10 sm:pb-16">
+      {/* snap-end only matters on pages that turn on scroll snapping (the home page). */}
+      <Container className="snap-end pb-10 sm:pb-16">
         <Footer />
       </Container>
     </div>

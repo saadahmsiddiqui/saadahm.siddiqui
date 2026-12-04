@@ -44,8 +44,6 @@
 /* `dark:` follows the site's theme, not only the system setting. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Wide screens with a real pointer: Explore becomes a hover-to-select panel. */
-@custom-variant stage (@media (hover: hover) and (min-width: 64rem));
 
 @layer base {
   html {
