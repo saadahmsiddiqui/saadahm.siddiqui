@@ -1,3 +1,5 @@
+import { LuDownload } from "react-icons/lu";
+import cvUrl from "../assets/docs/curriculum-vitae.pdf";
 import { entriesOfKind, formatYears } from "../content/entries";
 import Container from "./container";
 import Timeline from "./timeline";
@@ -20,9 +22,19 @@ export default function WorkExperience() {
         className="mt-24 scroll-mt-10"
         aria-labelledby="work-heading"
       >
-        <h2 id="work-heading" className="mb-8 text-sm text-dust">
-          Where I’ve worked
-        </h2>
+        <div className="mb-8 flex items-center justify-between gap-4 text-sm">
+          <h2 id="work-heading" className="text-dust">
+            Where I’ve worked
+          </h2>
+          <a
+            href={cvUrl}
+            download="saad-ahmed-siddiqui-cv.pdf"
+            className="inline-flex items-center gap-2 text-dust transition-colors hover:text-lamp"
+          >
+            <LuDownload aria-hidden="true" className="size-4" />
+            Download CV
+          </a>
+        </div>
         <Timeline items={work} />
       </section>
     </Container>

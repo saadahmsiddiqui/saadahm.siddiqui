@@ -1,5 +1,4 @@
 import { Link, NavLink } from "react-router";
-import { site } from "../content/site";
 import { nav } from "../content/nav";
 import ThemeToggle from "./theme-toggle";
 
